@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.StatisticsController" 
+            styleClass="modern-dashboard">
+    
+    <top>
+        <VBox styleClass="top-nav-container">
+            <!-- Header with gradient -->
+            <HBox styleClass="top-header" alignment="CENTER_LEFT">
+                <Button text="Back" onAction="#onBackClicked" styleClass="header-button"/>
+                <Region prefWidth="20"/>
+                <Label text="Statistics and Analytics" styleClass="portal-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="exportPdfButton" text="Export as PDF" onAction="#onExportPdfClicked" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="page-scroll">
+            <VBox spacing="24" styleClass="page-content">
+                
+                <!-- Stats Cards Row -->
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox styleClass="stat-card stat-card-info" spacing="8" prefWidth="200">
+                        <Label text="TOTAL UPLOADED" styleClass="stat-label"/>
+                        <Label fx:id="totalUploadedLabel" text="0" styleClass="stat-value"/>
+                        <Label text="Certificates" styleClass="stat-sublabel"/>
+                    </VBox>
+                    
+                    <VBox styleClass="stat-card stat-card-success" spacing="8" prefWidth="200">
+                        <Label text="APPROVED" styleClass="stat-label"/>
+                        <Label fx:id="approvedLabel" text="0" styleClass="stat-value"/>
+                        <Label text="Certificates" styleClass="stat-sublabel"/>
+                    </VBox>
+                    
+                    <VBox styleClass="stat-card stat-card-warning" spacing="8" prefWidth="200">
+                        <Label text="PENDING" styleClass="stat-label"/>
+                        <Label fx:id="pendingLabel" text="0" styleClass="stat-value"/>
+                        <Label text="Awaiting Review" styleClass="stat-sublabel"/>
+                    </VBox>
+                    
+                    <VBox styleClass="stat-card stat-card-danger" spacing="8" prefWidth="200">
+                        <Label text="REJECTED" styleClass="stat-label"/>
+                        <Label fx:id="rejectedLabel" text="0" styleClass="stat-value"/>
+                        <Label text="Certificates" styleClass="stat-sublabel"/>
+                    </VBox>
+                </HBox>
+                
+                <!-- Achievement Score Card -->
+                <VBox styleClass="achievement-card" spacing="12" alignment="CENTER">
+                    <Label text="Achievement Score" styleClass="achievement-label"/>
+                    <Label fx:id="scoreLabel" text="0" styleClass="achievement-score"/>
+                    <Label text="Based on approved certificates and categories" styleClass="achievement-subtitle"/>
+                </VBox>
+
+                <!-- Charts Section -->
+                <HBox spacing="24">
+                    <!-- Category Distribution -->
+                    <VBox spacing="12" styleClass="chart-card" HBox.hgrow="ALWAYS">
+                        <Label text="Distribution by Category" styleClass="chart-title"/>
+                        <PieChart fx:id="categoryPie" prefHeight="350" legendVisible="true" styleClass="modern-pie-chart"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Timeline Chart -->
+                <VBox spacing="12" styleClass="chart-card">
+                    <Label text="Achievements Timeline" styleClass="chart-title"/>
+                    <Label text="Track your certification progress over time" styleClass="chart-subtitle"/>
+                    <LineChart fx:id="timelineChart" prefHeight="350" legendVisible="true" styleClass="modern-line-chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="timelineXAxis" label="Date" styleClass="chart-axis"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="timelineYAxis" label="Certificate Count" styleClass="chart-axis"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

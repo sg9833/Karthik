@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.AchievementGraphController" 
+            styleClass="modern-dashboard">
+    
+    <top>
+        <VBox styleClass="top-nav-container">
+            <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="12">
+                <Label text="Achievement Graph" styleClass="portal-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Interactive visualization of certificate relationships" styleClass="header-subtitle"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox spacing="0" VBox.vgrow="ALWAYS">
+            <!-- Graph Canvas -->
+            <ScrollPane fx:id="scrollPane" 
+                        pannable="true" 
+                        styleClass="graph-scroll"
+                        VBox.vgrow="ALWAYS">
+                <AnchorPane styleClass="graph-container">
+                    <Canvas fx:id="graphCanvas" width="1200" height="600" styleClass="graph-canvas"/>
+                </AnchorPane>
+            </ScrollPane>
+        </VBox>
+    </center>
+    
+    <bottom>
+        <HBox spacing="16" alignment="CENTER_LEFT" styleClass="graph-controls">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label text="Zoom:" styleClass="control-label"/>
+            <Slider fx:id="zoomSlider" 
+                    min="0.2" 
+                    max="2.5" 
+                    value="1.0" 
+                    blockIncrement="0.1"
+                    prefWidth="200"
+                    styleClass="zoom-slider"/>
+            <Label text="Drag to pan, scroll to zoom" styleClass="helper-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Fit to Screen" onAction="#onFit" styleClass="secondary-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

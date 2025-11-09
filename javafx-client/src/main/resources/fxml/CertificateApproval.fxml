@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.studentclient.controller.CertificateApprovalController" 
+      spacing="0" 
+      styleClass="modern-dialog" 
+      prefWidth="900"
+      style="-fx-background-color: #f9fafb;">
+    
+    <!-- Modern Header with gradient background -->
+    <VBox style="-fx-background-color: linear-gradient(to right, #667eea 0%, #764ba2 100%); -fx-padding: 25 35;">
+        <Label text="📋 Certificate Review" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Review and make your decision on this certificate submission" style="-fx-font-size: 14px; -fx-text-fill: rgba(255,255,255,0.9); -fx-padding: 5 0 0 0;"/>
+    </VBox>
+    
+    <!-- Content Area with proper spacing -->
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox spacing="25" style="-fx-padding: 30 35;">
+            
+            <!-- Certificate Information Card - MODERN DESIGN -->
+            <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 3);">
+                <Label text="📄 Certificate Information" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                
+                <GridPane hgap="20" vgap="18">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140" prefWidth="140"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    
+                    <Label text="Student Name:" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #6b7280;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="studentLabel" style="-fx-font-size: 15px; -fx-text-fill: #1f2937; -fx-font-weight: 500;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Certificate Title:" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #6b7280;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="titleLabel" style="-fx-font-size: 15px; -fx-text-fill: #1f2937; -fx-font-weight: 500;" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Category:" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #6b7280;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="categoryLabel" style="-fx-font-size: 15px; -fx-text-fill: #667eea; -fx-font-weight: 600; -fx-background-color: #ede9fe; -fx-background-radius: 6; -fx-padding: 4 12;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Upload Date:" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #6b7280;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="dateLabel" style="-fx-font-size: 15px; -fx-text-fill: #1f2937;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+            
+            <!-- Certificate Preview Card - LARGE & BEAUTIFUL -->
+            <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 3);">
+                <Label text="🖼️ Certificate Preview" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                
+                <VBox spacing="15" alignment="CENTER">
+                    <!-- Large Image Preview with border -->
+                    <StackPane style="-fx-background-color: #f3f4f6; -fx-background-radius: 10; -fx-padding: 15; -fx-border-color: #e5e7eb; -fx-border-width: 2; -fx-border-radius: 10;">
+                        <ImageView fx:id="previewImage" 
+                                   fitWidth="700" 
+                                   fitHeight="500" 
+                                   preserveRatio="true" 
+                                   style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 2);"/>
+                    </StackPane>
+                    
+                    <!-- File Info and Actions -->
+                    <HBox spacing="15" alignment="CENTER">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="File Details:" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #6b7280;"/>
+                            <Label fx:id="fileLabel" style="-fx-font-size: 14px; -fx-text-fill: #1f2937; -fx-font-weight: 500;" wrapText="true" maxWidth="600"/>
+                        </VBox>
+                        <Button text="🔍 View Full Size" 
+                                onAction="#onViewFile" 
+                                prefHeight="40"
+                                style="-fx-background-color: #667eea; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 10 20; -fx-effect: dropshadow(gaussian, rgba(102, 126, 234, 0.4), 8, 0, 0, 2);"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Decision Section - MODERN & CLEAR -->
+            <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 3);">
+                <Label text="✅ Your Decision" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                
+                <VBox spacing="20">
+                    <!-- Radio Buttons with Modern Styling -->
+                    <HBox spacing="30" alignment="CENTER_LEFT">
+                        <RadioButton fx:id="approveRadio" 
+                                     text="✓ Approve Certificate" 
+                                     style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #059669; -fx-cursor: hand;"/>
+                        <RadioButton fx:id="rejectRadio" 
+                                     text="✗ Reject Certificate" 
+                                     style="-fx-font-size: 16px; -fx-font-weight: 600; -fx-text-fill: #dc2626; -fx-cursor: hand;"/>
+                    </HBox>
+                    
+                    <!-- Comments Section -->
+                    <VBox spacing="10">
+                        <Label text="Comments / Feedback (Optional):" style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #6b7280;"/>
+                        <TextArea fx:id="commentsArea" 
+                                  prefRowCount="6" 
+                                  wrapText="true" 
+                                  promptText="Add any comments or feedback for the student..."
+                                  style="-fx-font-size: 14px; -fx-background-color: #f9fafb; -fx-border-color: #d1d5db; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12; -fx-text-fill: #1f2937;"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Error Message -->
+            <Label fx:id="errorLabel" 
+                   style="-fx-text-fill: #dc2626; -fx-font-size: 14px; -fx-font-weight: 600; -fx-background-color: #fee2e2; -fx-background-radius: 8; -fx-padding: 12 16;" 
+                   visible="false" 
+                   managed="false" 
+                   wrapText="true"/>
+            
+        </VBox>
+    </ScrollPane>
+    
+    <!-- Footer with Modern Action Buttons -->
+    <HBox spacing="15" 
+          alignment="CENTER_RIGHT" 
+          style="-fx-background-color: white; -fx-padding: 20 35; -fx-border-color: #e5e7eb; -fx-border-width: 2 0 0 0;">
+        <Button text="❌ Cancel" 
+                onAction="#onCancel" 
+                prefHeight="45"
+                prefWidth="120"
+                style="-fx-background-color: #f3f4f6; -fx-text-fill: #374151; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-color: #d1d5db; -fx-border-width: 2; -fx-border-radius: 8;"/>
+        <Button fx:id="submitButton" 
+                text="✓ Submit Decision" 
+                onAction="#onSubmit" 
+                prefHeight="45"
+                prefWidth="180"
+                style="-fx-background-color: #667eea; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(102, 126, 234, 0.5), 10, 0, 0, 3);"/>
+    </HBox>
+</VBox>

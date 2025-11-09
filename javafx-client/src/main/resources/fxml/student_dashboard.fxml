@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.studentclient.controller.StudentDashboardController" styleClass="modern-dashboard">
+    
+    <!-- Modern Top Navigation Bar -->
+    <top>
+        <VBox styleClass="top-nav-container">
+            <children>
+                <!-- Top Header -->
+                <HBox alignment="CENTER_LEFT" styleClass="top-header">
+                    <padding>
+                        <Insets top="16" right="24" bottom="16" left="24" />
+                    </padding>
+                    <children>
+                        <VBox>
+                            <children>
+                                <Label text="Student Portal" styleClass="portal-title" />
+                                <Label fx:id="welcomeLabel" text="Welcome back!" styleClass="welcome-subtitle" />
+                            </children>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <HBox spacing="12" alignment="CENTER">
+                            <children>
+                                <Button fx:id="notifButton" text="Notifications" onAction="#onNotificationsClicked" styleClass="nav-icon-button" />
+                                <StackPane>
+                                    <Label fx:id="notifBadge" text="0" styleClass="notification-badge" />
+                                </StackPane>
+                                <Button text="Logout" onAction="#onLogoutClicked" styleClass="logout-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+                
+                <!-- Modern Navigation Tabs -->
+                <HBox spacing="0" styleClass="nav-tabs">
+                    <padding>
+                        <Insets top="0" right="24" bottom="0" left="24" />
+                    </padding>
+                    <children>
+                        <Button fx:id="navHome" text="Home" onAction="#onNavHomeClicked" styleClass="nav-tab, nav-tab-active" />
+                        <Button fx:id="navCertificates" text="Certificates" onAction="#onNavCertificatesClicked" styleClass="nav-tab" />
+                        <Button fx:id="navTimeline" text="Timeline" onAction="#onNavTimelineClicked" styleClass="nav-tab" />
+                        <Button fx:id="navStats" text="Statistics" onAction="#onNavStatsClicked" styleClass="nav-tab" />
+                        <Button fx:id="navGraph" text="Graph" onAction="#onNavGraphClicked" styleClass="nav-tab" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Main Content Area with Page Stacks -->
+    <center>
+        <StackPane>
+            <children>
+                <!-- HOME PAGE -->
+                <ScrollPane fx:id="homePage" fitToWidth="true" styleClass="page-scroll" visible="true">
+                    <content>
+                        <VBox spacing="24">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Quick Stats Cards -->
+                                <HBox spacing="20" alignment="CENTER" fillHeight="true">
+                                    <children>
+                                        <VBox styleClass="stat-card" prefWidth="200" minWidth="180" maxWidth="250" spacing="8" alignment="CENTER">
+                                            <children>
+                                                <Label text="Total" styleClass="stat-icon" />
+                                                <Label fx:id="totalCertsLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Total Certificates" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card stat-card-success" prefWidth="200" minWidth="180" maxWidth="250" spacing="8" alignment="CENTER">
+                                            <children>
+                                                <Label text="✓" styleClass="stat-icon" />
+                                                <Label fx:id="approvedCertsLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Approved" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card stat-card-warning" prefWidth="200" minWidth="180" maxWidth="250" spacing="8" alignment="CENTER">
+                                            <children>
+                                                <Label text="..." styleClass="stat-icon" />
+                                                <Label fx:id="pendingCertsLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Pending" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card stat-card-danger" prefWidth="200" minWidth="180" maxWidth="250" spacing="8" alignment="CENTER">
+                                            <children>
+                                                <Label text="✗" styleClass="stat-icon" />
+                                                <Label fx:id="rejectedCertsLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Rejected" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <!-- Quick Actions -->
+                                <VBox spacing="16" styleClass="action-card">
+                                    <children>
+                                        <Label text="Quick Actions" styleClass="section-title" />
+                                        <HBox spacing="12">
+                                            <children>
+                                                <Button fx:id="uploadButton" text="+ Upload Certificate" onAction="#onUploadClicked" styleClass="action-button-primary" prefHeight="48" />
+                                                <Button text="View Timeline" onAction="#onViewTimelineClicked" styleClass="action-button-secondary" prefHeight="48" />
+                                                <Button text="View Graph" onAction="#onViewGraphClicked" styleClass="action-button-secondary" prefHeight="48" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Recent Certificates Preview -->
+                                <VBox spacing="16" styleClass="preview-card">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label text="Recent Certificates" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                                <Button text="View All" onAction="#onNavCertificatesClicked" styleClass="link-button" />
+                                            </children>
+                                        </HBox>
+                                        <ListView fx:id="recentCertsList" prefHeight="200" styleClass="recent-certs-list" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- CERTIFICATES PAGE -->
+                <ScrollPane fx:id="certificatesPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Search and Filters -->
+                                <VBox spacing="12" styleClass="filter-card">
+                                    <children>
+                                        <Label text="Search &amp; Filter" styleClass="section-title" />
+                                        <HBox spacing="12">
+                                            <children>
+                                                <TextField fx:id="searchField" promptText="Search by title, category or status..." styleClass="search-field" HBox.hgrow="ALWAYS" prefHeight="40" />
+                                                <ComboBox fx:id="categoryFilter" promptText="All categories" styleClass="filter-combo" prefHeight="40" prefWidth="180" />
+                                                <DatePicker fx:id="startDate" promptText="From" styleClass="filter-date" prefHeight="40" prefWidth="150" />
+                                                <DatePicker fx:id="endDate" promptText="To" styleClass="filter-date" prefHeight="40" prefWidth="150" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Certificates Table -->
+                                <VBox styleClass="table-card" spacing="16">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="12">
+                                            <children>
+                                                <Label text="All Certificates" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="totalCountLabel" text="Total: 0" styleClass="count-badge" />
+                                                <Button text="+ Upload New" onAction="#onUploadClicked" styleClass="action-button-primary" prefHeight="36" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="certTable" prefHeight="450" styleClass="certificates-table">
+                                            <columns>
+                                                <TableColumn fx:id="colTitle" text="Certificate Title" prefWidth="260" minWidth="200" />
+                                                <TableColumn fx:id="colCategory" text="Category" prefWidth="140" minWidth="100" />
+                                                <TableColumn fx:id="colDate" text="Upload Date" prefWidth="140" minWidth="120" />
+                                                <TableColumn fx:id="colStatus" text="Status" prefWidth="120" minWidth="100" />
+                                                <TableColumn fx:id="colActions" text="Actions" prefWidth="180" minWidth="160" />
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+
+                                <!-- Export Options -->
+                                <HBox spacing="12" styleClass="export-card">
+                                    <children>
+                                        <Label text="Export Options:" styleClass="export-label" />
+                                        <Button fx:id="exportCertPdfBtn" text="PDF Report" onAction="#onExportCertificatesPdf" styleClass="export-button" />
+                                        <Button fx:id="exportStatsXlsxBtn" text="Excel Stats" onAction="#onExportStatsExcel" styleClass="export-button" />
+                                        <Button fx:id="exportGraphBtn" text="Graph Image" onAction="#onExportGraphPng" styleClass="export-button" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- TIMELINE PAGE -->
+                <VBox fx:id="timelinePage" spacing="0" styleClass="page-content" visible="false" managed="false">
+                    <children>
+                        <!-- Timeline Header -->
+                        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+                            <padding>
+                                <Insets top="16" right="24" bottom="16" left="24" />
+                            </padding>
+                            <children>
+                                <Label text="Achievements Timeline" styleClass="page-title" />
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Group by:" styleClass="filter-label"/>
+                                <ComboBox fx:id="timelineGroupBy" prefWidth="150" styleClass="filter-combo"/>
+                                <Button text="Refresh" onAction="#onRefreshTimeline" styleClass="secondary-button"/>
+                            </children>
+                        </HBox>
+                        
+                        <!-- Timeline Info Bar -->
+                        <HBox styleClass="timeline-info-bar" alignment="CENTER" spacing="12">
+                            <padding>
+                                <Insets top="12" right="24" bottom="12" left="24" />
+                            </padding>
+                            <children>
+                                <Label text="Timeline View" styleClass="timeline-info-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Scroll horizontally to navigate through time" styleClass="timeline-info-hint"/>
+                            </children>
+                        </HBox>
+                        
+                        <!-- Timeline ScrollPane -->
+                        <ScrollPane fx:id="timelineScrollPane" 
+                                    fitToHeight="true" 
+                                    hbarPolicy="AS_NEEDED" 
+                                    vbarPolicy="NEVER"
+                                    styleClass="timeline-scroll"
+                                    VBox.vgrow="ALWAYS">
+                            <content>
+                                <HBox fx:id="timelineBox" 
+                                      spacing="40" 
+                                      styleClass="timeline-box"
+                                      alignment="CENTER_LEFT">
+                                    <padding>
+                                        <Insets top="24" right="24" bottom="24" left="24"/>
+                                    </padding>
+                                </HBox>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+
+                <!-- STATISTICS PAGE -->
+                <ScrollPane fx:id="statsPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="24">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Stats Header -->
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <children>
+                                        <Label text="Statistics and Analytics" styleClass="page-title"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="exportStatsButton" text="Export as PDF" onAction="#onExportStatsPdf" styleClass="primary-button"/>
+                                    </children>
+                                </HBox>
+                                
+                                <!-- Stats Cards Row -->
+                                <HBox spacing="20" alignment="CENTER">
+                                    <children>
+                                        <VBox styleClass="stat-card stat-card-info" spacing="8" prefWidth="200">
+                                            <children>
+                                                <Label text="TOTAL UPLOADED" styleClass="stat-label"/>
+                                                <Label fx:id="statsTotal" text="0" styleClass="stat-value"/>
+                                                <Label text="Certificates" styleClass="stat-sublabel"/>
+                                            </children>
+                                        </VBox>
+                                        
+                                        <VBox styleClass="stat-card stat-card-success" spacing="8" prefWidth="200">
+                                            <children>
+                                                <Label text="APPROVED" styleClass="stat-label"/>
+                                                <Label fx:id="statsApproved" text="0" styleClass="stat-value"/>
+                                                <Label text="Certificates" styleClass="stat-sublabel"/>
+                                            </children>
+                                        </VBox>
+                                        
+                                        <VBox styleClass="stat-card stat-card-warning" spacing="8" prefWidth="200">
+                                            <children>
+                                                <Label text="PENDING" styleClass="stat-label"/>
+                                                <Label fx:id="statsPending" text="0" styleClass="stat-value"/>
+                                                <Label text="Awaiting Review" styleClass="stat-sublabel"/>
+                                            </children>
+                                        </VBox>
+                                        
+                                        <VBox styleClass="stat-card stat-card-danger" spacing="8" prefWidth="200">
+                                            <children>
+                                                <Label text="REJECTED" styleClass="stat-label"/>
+                                                <Label fx:id="statsRejected" text="0" styleClass="stat-value"/>
+                                                <Label text="Certificates" styleClass="stat-sublabel"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                
+                                <!-- Achievement Score Card -->
+                                <VBox styleClass="achievement-card" spacing="12" alignment="CENTER">
+                                    <children>
+                                        <Label text="Achievement Score" styleClass="achievement-label"/>
+                                        <Label fx:id="achievementScore" text="0" styleClass="achievement-score"/>
+                                        <Label text="Based on approved certificates and categories" styleClass="achievement-subtitle"/>
+                                    </children>
+                                </VBox>
+
+                                <!-- Charts Section -->
+                                <HBox spacing="24">
+                                    <children>
+                                        <!-- Category Distribution -->
+                                        <VBox spacing="12" styleClass="chart-card" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="Distribution by Category" styleClass="chart-title"/>
+                                                <PieChart fx:id="categoryPieChart" prefHeight="350" legendVisible="true" styleClass="modern-pie-chart"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <!-- Timeline Chart -->
+                                <VBox spacing="12" styleClass="chart-card">
+                                    <children>
+                                        <Label text="Achievements Timeline" styleClass="chart-title"/>
+                                        <Label text="Track your certification progress over time" styleClass="chart-subtitle"/>
+                                        <LineChart fx:id="timelineLineChart" prefHeight="350" legendVisible="true" styleClass="modern-line-chart">
+                                            <xAxis>
+                                                <CategoryAxis fx:id="statsTimelineXAxis" label="Date" styleClass="chart-axis"/>
+                                            </xAxis>
+                                            <yAxis>
+                                                <NumberAxis fx:id="statsTimelineYAxis" label="Certificate Count" styleClass="chart-axis"/>
+                                            </yAxis>
+                                        </LineChart>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- GRAPH PAGE -->
+                <ScrollPane fx:id="graphPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="20" alignment="TOP_CENTER">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <VBox spacing="16" alignment="TOP_CENTER" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <!-- Title Section -->
+                                        <VBox spacing="8" alignment="CENTER">
+                                            <children>
+                                                <Label text="Achievement Graph" styleClass="section-title" style="-fx-font-size: 28px; -fx-font-weight: bold;" />
+                                                <Label text="Visual representation of your connected achievements" styleClass="graph-subtitle" style="-fx-font-size: 14px; -fx-text-fill: #64748b;" />
+                                            </children>
+                                        </VBox>
+                                        
+                                        <!-- Graph Container with ScrollPane -->
+                                        <ScrollPane fitToWidth="false" fitToHeight="false" 
+                                                    style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                                                    pannable="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED">
+                                            <content>
+                                                <VBox alignment="CENTER" style="-fx-padding: 20;">
+                                                    <children>
+                                                        <Pane fx:id="graphPane" prefWidth="1200" prefHeight="800" 
+                                                              style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);" />
+                                                    </children>
+                                                </VBox>
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>

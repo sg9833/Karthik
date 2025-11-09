@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.CertificateDetailController" 
+            styleClass="modern-dialog"
+            prefWidth="1000"
+            prefHeight="700">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="dialog-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Certificate Details" styleClass="dialog-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Download" fx:id="downloadBtn" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="detail-scroll">
+            <HBox spacing="24" styleClass="detail-container">
+                
+                <!-- Left: Preview Section -->
+                <VBox spacing="12" styleClass="preview-panel" prefWidth="450">
+                    <Label text="Certificate Preview" styleClass="section-title"/>
+                    
+                    <StackPane styleClass="preview-container-large">
+                        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="image-scroll">
+                            <ImageView fx:id="previewImage" preserveRatio="true" fitWidth="420" styleClass="preview-image-large"/>
+                        </ScrollPane>
+                        <WebView fx:id="pdfView" prefHeight="500" visible="false" managed="false"/>
+                    </StackPane>
+                    
+                    <Label text="Scroll to view full certificate" styleClass="helper-text" textAlignment="CENTER"/>
+                </VBox>
+
+                <!-- Right: Details Section -->
+                <VBox spacing="20" styleClass="details-panel" HBox.hgrow="ALWAYS" prefWidth="500">
+                    
+                    <!-- Certificate Info -->
+                    <VBox spacing="12" styleClass="info-section">
+                        <Label text="Certificate Information" styleClass="section-title"/>
+                        
+                        <VBox spacing="8">
+                            <Label text="Title" styleClass="field-label"/>
+                            <Label fx:id="titleLabel" styleClass="field-value-large" wrapText="true"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <Label text="Description" styleClass="field-label"/>
+                            <TextArea fx:id="descArea" 
+                                      editable="false" 
+                                      wrapText="true" 
+                                      prefRowCount="4"
+                                      styleClass="modern-textarea-readonly"/>
+                        </VBox>
+
+                        <HBox spacing="24">
+                            <VBox spacing="6">
+                                <Label text="Upload Date" styleClass="field-label"/>
+                                <Label fx:id="uploadedLabel" styleClass="field-value"/>
+                            </VBox>
+                            <VBox spacing="6">
+                                <Label text="Status" styleClass="field-label"/>
+                                <Label fx:id="statusLabel" styleClass="status-badge"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <Separator styleClass="modern-separator"/>
+
+                    <!-- Approval History -->
+                    <VBox spacing="12" styleClass="history-section">
+                        <Label text="Approval History" styleClass="section-title"/>
+                        <ListView fx:id="historyList" prefHeight="180" styleClass="history-list"/>
+                    </VBox>
+
+                    <!-- Teacher Actions (if applicable) -->
+                    <VBox spacing="12" styleClass="action-section">
+                        <Label text="Teacher Actions" styleClass="section-title"/>
+                        
+                        <VBox spacing="8">
+                            <Label text="Add Comment" styleClass="field-label"/>
+                            <TextArea fx:id="commentArea" 
+                                      promptText="Add your feedback or comments here..."
+                                      prefRowCount="3"
+                                      styleClass="modern-textarea"/>
+                        </VBox>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Button text="Approve Certificate" fx:id="approveBtn" styleClass="primary-button"/>
+                            <Button text="Reject Certificate" fx:id="rejectBtn" styleClass="secondary-button"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Footer Actions -->
+                    <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="detail-footer">
+                        <Button text="Close" fx:id="closeBtn" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.studentclient.controller.CertificateUploadController" spacing="0" styleClass="modern-dialog" maxWidth="600" prefWidth="600">
+    <children>
+        <!-- Modern Header -->
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="dialog-header">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24" />
+            </padding>
+            <children>
+                <VBox alignment="CENTER_LEFT" spacing="4" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Upload Certificate" styleClass="dialog-title" />
+                        <Label text="Add a new achievement to your portfolio" styleClass="dialog-subtitle" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Modern Form -->
+        <ScrollPane fitToWidth="true" styleClass="modern-scroll">
+            <content>
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24" />
+                    </padding>
+                    <children>
+                        <!-- Title Field -->
+                        <VBox spacing="8">
+                            <children>
+                                <Label text="Certificate Title *" styleClass="form-label" />
+                                <TextField fx:id="titleField" promptText="e.g., Advanced Java Programming" styleClass="modern-textfield" prefHeight="40" />
+                                <Label text="Give your certificate a clear, descriptive title" styleClass="form-hint" />
+                            </children>
+                        </VBox>
+
+                        <!-- Category Field -->
+                        <VBox spacing="8">
+                            <children>
+                                <Label text="Category *" styleClass="form-label" />
+                                <ComboBox fx:id="categoryBox" promptText="Select a category" styleClass="modern-combo" prefWidth="Infinity" maxWidth="Infinity" prefHeight="40" />
+                                <Label text="Choose the category that best fits this achievement" styleClass="form-hint" />
+                            </children>
+                        </VBox>
+
+                        <!-- Achievement Date Field -->
+                        <VBox spacing="8">
+                            <children>
+                                <Label text="Achievement Date *" styleClass="form-label" />
+                                <DatePicker fx:id="datePicker" promptText="Select date" styleClass="modern-datepicker" prefWidth="Infinity" maxWidth="Infinity" prefHeight="40" />
+                                <Label text="When did you earn this certificate?" styleClass="form-hint" />
+                            </children>
+                        </VBox>
+
+                        <!-- Description Field -->
+                        <VBox spacing="8">
+                            <children>
+                                <Label text="Description" styleClass="form-label" />
+                                <TextArea fx:id="descriptionArea" promptText="Describe what you learned, the skills acquired, or the significance of this achievement..." wrapText="true" prefRowCount="5" styleClass="modern-textarea" />
+                                <Label text="Optional: Add details about your achievement" styleClass="form-hint" />
+                            </children>
+                        </VBox>
+
+                        <!-- File Upload Field -->
+                        <VBox spacing="8">
+                            <children>
+                                <Label text="Certificate File" styleClass="form-label" />
+                                <VBox spacing="12" styleClass="file-upload-area" alignment="CENTER" prefHeight="120">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20" />
+                                    </padding>
+                                    <children>
+                                        <Label text="FILE" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                                        <Label fx:id="fileLabel" text="No file selected" styleClass="file-label" />
+                                        <Button text="Choose File" onAction="#onChooseFile" styleClass="file-button" prefWidth="140" prefHeight="36" />
+                                        <Label text="PDF, PNG, or JPEG (Max 10MB)" styleClass="form-hint" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Error Label -->
+                        <Label fx:id="errorLabel" styleClass="error-message" wrapText="true" textFill="red" style="-fx-font-weight: bold;" />
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <!-- Modern Action Bar -->
+        <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="dialog-footer">
+            <padding>
+                <Insets top="16" right="24" bottom="16" left="24" />
+            </padding>
+            <children>
+                <Button text="Cancel" onAction="#onCancel" styleClass="secondary-button" prefWidth="100" prefHeight="40" />
+                <Button fx:id="submitButton" text="Upload Certificate" onAction="#onSubmit" styleClass="primary-button" prefWidth="160" prefHeight="40" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

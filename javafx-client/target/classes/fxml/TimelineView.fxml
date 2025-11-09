@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.TimelineController" 
+            styleClass="modern-dashboard">
+    
+    <top>
+        <VBox styleClass="top-nav-container">
+            <!-- Header with gradient -->
+            <HBox styleClass="top-header" alignment="CENTER_LEFT" spacing="12">
+                <Button text="Back" onAction="#onBackClicked" styleClass="header-button"/>
+                <Region prefWidth="20"/>
+                <Label text="Achievements Timeline" styleClass="portal-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Group by:" styleClass="filter-label"/>
+                <ComboBox fx:id="groupBy" prefWidth="150" styleClass="filter-combo"/>
+                <Button text="Refresh" onAction="#loadTimeline" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="0" styleClass="timeline-container">
+            <!-- Info Section -->
+            <HBox styleClass="timeline-info-bar" alignment="CENTER" spacing="12">
+                <Label text="Timeline View" styleClass="timeline-info-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Scroll horizontally to navigate through time" styleClass="timeline-info-hint"/>
+            </HBox>
+            
+            <!-- Timeline ScrollPane -->
+            <ScrollPane fx:id="scrollPane" 
+                        fitToHeight="true" 
+                        hbarPolicy="AS_NEEDED" 
+                        vbarPolicy="NEVER"
+                        styleClass="timeline-scroll"
+                        VBox.vgrow="ALWAYS">
+                <HBox fx:id="timelineBox" 
+                      spacing="40" 
+                      styleClass="timeline-box"
+                      alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                </HBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

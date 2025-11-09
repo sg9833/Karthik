@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.studentclient.controller.AdminDashboardController" styleClass="modern-dashboard">
+    
+    <!-- Modern Top Navigation Bar -->
+    <top>
+        <VBox styleClass="top-nav-container">
+            <children>
+                <!-- Top Header -->
+                <HBox alignment="CENTER_LEFT" styleClass="top-header">
+                    <padding>
+                        <Insets top="16" right="24" bottom="16" left="24" />
+                    </padding>
+                    <children>
+                        <VBox>
+                            <children>
+                                <Label text="Admin Portal" styleClass="portal-title" />
+                                <Label fx:id="welcomeLabel" text="Administrator Dashboard" styleClass="welcome-subtitle" />
+                            </children>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <HBox spacing="12" alignment="CENTER">
+                            <children>
+                                <Button text="Logout" onAction="#onLogoutClicked" styleClass="logout-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+                
+                <!-- Modern Navigation Tabs -->
+                <HBox spacing="0" styleClass="nav-tabs">
+                    <padding>
+                        <Insets top="0" right="24" bottom="0" left="24" />
+                    </padding>
+                    <children>
+                        <Button fx:id="navOverview" text="Overview" onAction="#onNavOverviewClicked" styleClass="nav-tab, nav-tab-active" />
+                        <Button fx:id="navUsers" text="Users" onAction="#onNavUsersClicked" styleClass="nav-tab" />
+                        <Button fx:id="navCertificates" text="Certificates" onAction="#onNavCertificatesClicked" styleClass="nav-tab" />
+                        <Button fx:id="navReports" text="Reports" onAction="#onNavReportsClicked" styleClass="nav-tab" />
+                        <Button fx:id="navCategories" text="Categories" onAction="#onNavCategoriesClicked" styleClass="nav-tab" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Main Content Area with Page Stacks -->
+    <center>
+        <StackPane>
+            <children>
+                <!-- OVERVIEW PAGE -->
+                <ScrollPane fx:id="overviewPage" fitToWidth="true" styleClass="page-scroll" visible="true">
+                    <content>
+                        <VBox spacing="24">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Quick Stats Cards -->
+                                <HBox spacing="20">
+                                    <children>
+                                        <VBox styleClass="stat-card" prefWidth="200" minWidth="180" maxWidth="250">
+                                            <children>
+                                                <Label text="USERS" styleClass="stat-icon" />
+                                                <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Total Users" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card" prefWidth="200" minWidth="180" maxWidth="250">
+                                            <children>
+                                                <Label text="CERTS" styleClass="stat-icon" />
+                                                <Label fx:id="totalCertsLabel" text="0" styleClass="stat-value" />
+                                                <Label text="Total Certificates" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card stat-card-success" prefWidth="200" minWidth="180" maxWidth="250">
+                                            <children>
+                                                <Label text="APPROVED" styleClass="stat-icon" />
+                                                <Label fx:id="overviewApproved" text="0" styleClass="stat-value" />
+                                                <Label text="Approved" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                        <VBox styleClass="stat-card stat-card-warning" prefWidth="200" minWidth="180" maxWidth="250">
+                                            <children>
+                                                <Label text="PENDING" styleClass="stat-icon" />
+                                                <Label fx:id="overviewPending" text="0" styleClass="stat-value" />
+                                                <Label text="Pending Review" styleClass="stat-label" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <!-- Quick Actions -->
+                                <VBox spacing="16" styleClass="action-card">
+                                    <children>
+                                        <Label text="Quick Actions" styleClass="section-title" />
+                                        <HBox spacing="12">
+                                            <children>
+                                                <Button text="View All Users" onAction="#onNavUsersClicked" styleClass="action-button-primary" prefHeight="48" />
+                                                <Button text="Review Certificates" onAction="#onNavCertificatesClicked" styleClass="action-button-secondary" prefHeight="48" />
+                                                <Button text="Generate Report" onAction="#onNavReportsClicked" styleClass="action-button-secondary" prefHeight="48" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- System Info -->
+                                <VBox spacing="16" styleClass="preview-card">
+                                    <children>
+                                        <Label text="System Information" styleClass="section-title" />
+                                        <GridPane hgap="20" vgap="12">
+                                            <children>
+                                                <Label text="Platform Status:" styleClass="info-label" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                                <Label text="Online" styleClass="info-value-success" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                                                
+                                                <Label text="Database:" styleClass="info-label" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                                <Label text="Connected" styleClass="info-value-success" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                                                
+                                                <Label text="Active Sessions:" styleClass="info-label" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                                <Label text="Multiple" styleClass="info-value" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- USERS PAGE -->
+                <ScrollPane fx:id="usersPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Users Table -->
+                                <VBox styleClass="table-card" spacing="16">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="12">
+                                            <children>
+                                                <Label text="User Management" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                                <Button text="➕ Add User" styleClass="action-button" onAction="#onAddUser" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 6; -fx-cursor: hand;" />
+                                                <Label fx:id="userCountLabel" text="Total: 0" styleClass="count-badge" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="usersTable" prefHeight="500" styleClass="certificates-table">
+                                            <columns>
+                                                <TableColumn fx:id="colUserId" text="ID" prefWidth="60" />
+                                                <TableColumn fx:id="colUsername" text="Username" prefWidth="140" />
+                                                <TableColumn fx:id="colEmail" text="Email" prefWidth="200" />
+                                                <TableColumn fx:id="colRole" text="Role" prefWidth="100" />
+                                                <TableColumn fx:id="colActive" text="Status" prefWidth="80" />
+                                                <TableColumn fx:id="colUserActions" text="Actions" prefWidth="230" />
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- CERTIFICATES PAGE -->
+                <ScrollPane fx:id="certificatesPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Certificates Table -->
+                                <VBox styleClass="table-card" spacing="16">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="12">
+                                            <children>
+                                                <Label text="Certificate Management" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="certCountLabel" text="Total: 0" styleClass="count-badge" />
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="certsTable" prefHeight="500" styleClass="certificates-table">
+                                            <columns>
+                                                <TableColumn fx:id="colCertId" text="ID" prefWidth="80" />
+                                                <TableColumn fx:id="colCertStudent" text="Student" prefWidth="180" />
+                                                <TableColumn fx:id="colCertTitle" text="Title" prefWidth="260" />
+                                                <TableColumn fx:id="colCertCategory" text="Category" prefWidth="140" />
+                                                <TableColumn fx:id="colCertStatus" text="Status" prefWidth="120" />
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- REPORTS PAGE -->
+                <ScrollPane fx:id="reportsPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="24">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Report Stats -->
+                                <VBox spacing="16" styleClass="preview-card">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label text="System Statistics" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                                <Button text="Refresh Data" onAction="#loadReport" styleClass="action-button-secondary" prefHeight="36" />
+                                            </children>
+                                        </HBox>
+                                        
+                                        <GridPane hgap="40" vgap="16" styleClass="report-grid">
+                                            <padding>
+                                                <Insets top="16" right="16" bottom="16" left="16" />
+                                            </padding>
+                                            <children>
+                                                <VBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                                                    <children>
+                                                        <Label text="Total Users" styleClass="report-label" />
+                                                        <Label fx:id="repTotalUsers" text="0" styleClass="report-value" />
+                                                    </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                                                    <children>
+                                                        <Label text="Total Certificates" styleClass="report-label" />
+                                                        <Label fx:id="repTotalCerts" text="0" styleClass="report-value" />
+                                                    </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                                                    <children>
+                                                        <Label text="Approved" styleClass="report-label" />
+                                                        <Label fx:id="repApproved" text="0" styleClass="report-value-success" />
+                                                    </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                                    <children>
+                                                        <Label text="Pending" styleClass="report-label" />
+                                                        <Label fx:id="repPending" text="0" styleClass="report-value-warning" />
+                                                    </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="8" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                                                    <children>
+                                                        <Label text="Rejected" styleClass="report-label" />
+                                                        <Label fx:id="repRejected" text="0" styleClass="report-value-danger" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </GridPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- CATEGORIES PAGE -->
+                <ScrollPane fx:id="categoriesPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                    <content>
+                        <VBox spacing="20">
+                            <padding>
+                                <Insets top="24" right="24" bottom="24" left="24" />
+                            </padding>
+                            <children>
+                                <!-- Categories Management -->
+                                <VBox styleClass="table-card" spacing="16">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="12">
+                                            <children>
+                                                <Label text="Category Management" styleClass="section-title" />
+                                                <Pane HBox.hgrow="ALWAYS" />
+                                            </children>
+                                        </HBox>
+                                        <ListView fx:id="categoriesList" prefHeight="400" styleClass="categories-list" />
+                                        <HBox spacing="12">
+                                            <children>
+                                                <Button text="Delete Selected" onAction="#deleteCategory" styleClass="action-button-danger" prefHeight="40" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>

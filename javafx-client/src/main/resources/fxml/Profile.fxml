@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.ProfileController" 
+            styleClass="modern-dialog"
+            prefWidth="900"
+            prefHeight="700">
+    
+    <!-- Header -->
+    <top>
+        <VBox styleClass="dialog-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="My Profile" styleClass="dialog-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Close" fx:id="closeBtn" styleClass="header-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="profile-scroll">
+            <HBox spacing="32" styleClass="profile-container">
+                
+                <!-- Left: Avatar Section -->
+                <VBox spacing="20" alignment="TOP_CENTER" styleClass="avatar-panel" prefWidth="320">
+                    <VBox spacing="16" alignment="CENTER" styleClass="avatar-container">
+                        <StackPane styleClass="avatar-frame">
+                            <Circle radius="100" styleClass="avatar-circle"/>
+                            <ImageView fx:id="avatarView" 
+                                       fitWidth="200" 
+                                       fitHeight="200" 
+                                       preserveRatio="true"
+                                       styleClass="avatar-image">
+                                <clip>
+                                    <Circle radius="100" centerX="100" centerY="100"/>
+                                </clip>
+                            </ImageView>
+                        </StackPane>
+                        
+                        <VBox spacing="8" alignment="CENTER">
+                            <Button text="Upload Picture" fx:id="uploadPicBtn" styleClass="secondary-button"/>
+                            <Label fx:id="avatarMsg" styleClass="helper-text" textAlignment="CENTER"/>
+                        </VBox>
+                    </VBox>
+                    
+                    <VBox spacing="12" styleClass="profile-info-card">
+                        <Label text="Profile Information" styleClass="section-title"/>
+                        <VBox spacing="8">
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Role:" styleClass="info-key"/>
+                                <Label text="Student" styleClass="info-value"/>
+                            </HBox>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Joined:" styleClass="info-key"/>
+                                <Label text="2025" styleClass="info-value"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Right: Form Sections -->
+                <VBox spacing="24" styleClass="form-panel" HBox.hgrow="ALWAYS" prefWidth="520">
+                    
+                    <!-- Account Information Section -->
+                    <VBox spacing="16" styleClass="form-section">
+                        <Label text="Account Information" styleClass="section-title"/>
+                        
+                        <VBox spacing="12">
+                            <VBox spacing="6">
+                                <Label text="Full Name" styleClass="field-label"/>
+                                <TextField fx:id="nameField" 
+                                           promptText="Enter your full name"
+                                           styleClass="modern-text-field"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Email Address" styleClass="field-label"/>
+                                <TextField fx:id="emailField" 
+                                           promptText="Enter your email"
+                                           styleClass="modern-text-field"/>
+                            </VBox>
+                            
+                            <HBox spacing="12" alignment="CENTER_LEFT">
+                                <Button text="Save Changes" fx:id="saveProfileBtn" styleClass="primary-button"/>
+                                <Label text="Profile updated successfully" styleClass="success-message" visible="false"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <Separator styleClass="modern-separator"/>
+
+                    <!-- Change Password Section -->
+                    <VBox spacing="16" styleClass="form-section">
+                        <Label text="Change Password" styleClass="section-title"/>
+                        <Label text="Ensure your password is strong and secure" styleClass="helper-text"/>
+                        
+                        <VBox spacing="12">
+                            <VBox spacing="6">
+                                <Label text="Current Password" styleClass="field-label"/>
+                                <PasswordField fx:id="currentPassField" 
+                                               promptText="Enter current password"
+                                               styleClass="modern-text-field"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="New Password" styleClass="field-label"/>
+                                <PasswordField fx:id="newPassField" 
+                                               promptText="Enter new password"
+                                               styleClass="modern-text-field"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Confirm New Password" styleClass="field-label"/>
+                                <PasswordField fx:id="confirmPassField" 
+                                               promptText="Re-enter new password"
+                                               styleClass="modern-text-field"/>
+                            </VBox>
+                            
+                            <Button text="Update Password" fx:id="changePassBtn" styleClass="primary-button"/>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- Status Message -->
+                    <Label fx:id="statusLabel" styleClass="status-message"/>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

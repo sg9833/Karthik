@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.example.studentclient.controller.TeacherDashboardController" 
+            styleClass="modern-dashboard">
+    
+    <top>
+        <VBox styleClass="top-nav-container">
+            <!-- Header with gradient - INCREASED HEIGHT -->
+            <HBox styleClass="top-header" alignment="CENTER_LEFT" prefHeight="70" minHeight="70">
+                <padding>
+                    <Insets top="15" right="30" bottom="15" left="30"/>
+                </padding>
+                <Label text="Teacher Portal" styleClass="portal-title" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="15" alignment="CENTER_RIGHT">
+                    <Button fx:id="notifButton" text="🔔 Notifications" onAction="#onNotificationsClicked" styleClass="header-button" prefHeight="38" style="-fx-font-size: 14px; -fx-padding: 8 16;"/>
+                    <Label fx:id="notifBadge" text="0" styleClass="badge-label" managed="false" visible="false"/>
+                    <Button text="🚪 Logout" onAction="#onLogoutClicked" styleClass="header-button" prefHeight="38" style="-fx-font-size: 14px; -fx-padding: 8 16;"/>
+                </HBox>
+            </HBox>
+            
+            <!-- Navigation Tabs -->
+            <HBox styleClass="nav-tabs" spacing="0" alignment="CENTER_LEFT">
+                <Button fx:id="navOverview" text="Overview" onAction="#onNavOverviewClicked" styleClass="nav-tab"/>
+                <Button fx:id="navPending" text="Pending Approvals" onAction="#onNavPendingClicked" styleClass="nav-tab"/>
+                <Button fx:id="navStudents" text="Students" onAction="#onNavStudentsClicked" styleClass="nav-tab"/>
+                <Button fx:id="navStats" text="Statistics" onAction="#onNavStatsClicked" styleClass="nav-tab"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <StackPane>
+            <!-- Overview Page -->
+            <ScrollPane fx:id="overviewPage" fitToWidth="true" styleClass="page-scroll" visible="true">
+                <VBox spacing="25" styleClass="page-content">
+                    <padding>
+                        <Insets top="30" right="40" bottom="30" left="40"/>
+                    </padding>
+                    
+                    <!-- MODERN PAGE TITLE -->
+                    <Label text="Dashboard Overview" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1f2937; -fx-padding: 0 0 10 0;"/>
+                    
+                    <!-- Stats Cards Row - MODERN DESIGN with proper spacing -->
+                    <HBox spacing="20" alignment="TOP_LEFT">
+                        <VBox styleClass="stat-card stat-card-warning" spacing="8" prefWidth="200">
+                            <Label text="PENDING" styleClass="stat-label"/>
+                            <Label fx:id="overviewPending" text="0" styleClass="stat-value"/>
+                            <Label text="Awaiting Review" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-success" spacing="8" prefWidth="200">
+                            <Label text="APPROVED TODAY" styleClass="stat-label"/>
+                            <Label fx:id="overviewApproved" text="0" styleClass="stat-value"/>
+                            <Label text="Certificates" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-info" spacing="8" prefWidth="200">
+                            <Label text="TOTAL STUDENTS" styleClass="stat-label"/>
+                            <Label fx:id="overviewStudents" text="0" styleClass="stat-value"/>
+                            <Label text="Enrolled" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-danger" spacing="8" prefWidth="200">
+                            <Label text="THIS WEEK" styleClass="stat-label"/>
+                            <Label fx:id="overviewWeekly" text="0" styleClass="stat-value"/>
+                            <Label text="Submissions" styleClass="stat-sublabel"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Quick Actions - MODERN CARD -->
+                    <VBox spacing="15" styleClass="action-card" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <Label text="Quick Actions" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        <HBox spacing="15">
+                            <Button text="📋 View All Pending" onAction="#onNavPendingClicked" styleClass="primary-button" prefHeight="40" style="-fx-font-size: 14px; -fx-padding: 10 20;"/>
+                            <Button text="📊 View Statistics" onAction="#onNavStatsClicked" styleClass="secondary-button" prefHeight="40" style="-fx-font-size: 14px; -fx-padding: 10 20;"/>
+                            <Button text="👥 Manage Students" onAction="#onNavStudentsClicked" styleClass="secondary-button" prefHeight="40" style="-fx-font-size: 14px; -fx-padding: 10 20;"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Recent Activity - MODERN CARD -->
+                    <VBox spacing="15" styleClass="preview-card" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <Label text="Recent Submissions" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        <TableView fx:id="overviewRecentTable" prefHeight="250" styleClass="table-card">
+                            <columns>
+                                <TableColumn fx:id="overviewColStudent" text="Student" prefWidth="150"/>
+                                <TableColumn fx:id="overviewColTitle" text="Certificate" prefWidth="200"/>
+                                <TableColumn fx:id="overviewColDate" text="Date" prefWidth="150"/>
+                                <TableColumn fx:id="overviewColStatus" text="Status" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Pending Approvals Page -->
+            <ScrollPane fx:id="pendingPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                <VBox spacing="25" styleClass="page-content">
+                    <padding>
+                        <Insets top="30" right="40" bottom="30" left="40"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <!-- MODERN PAGE TITLE -->
+                        <Label text="Pending Approvals" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1f2937; -fx-padding: 10 0;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="pendingCountLabel" text="0 pending" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                    </HBox>
+                    
+                    <!-- Search and Filters -->
+                    <HBox spacing="12" alignment="CENTER_LEFT" styleClass="filter-bar">
+                        <TextField fx:id="searchField" promptText="Search by student, title or category..." prefWidth="300" styleClass="search-field"/>
+                        <ComboBox fx:id="categoryFilter" promptText="All categories" prefWidth="180" styleClass="filter-combo"/>
+                        <DatePicker fx:id="startDate" promptText="From" prefWidth="140" styleClass="date-picker"/>
+                        <DatePicker fx:id="endDate" promptText="To" prefWidth="140" styleClass="date-picker"/>
+                        <Button text="Clear Filters" onAction="#onClearFilters" styleClass="secondary-button"/>
+                    </HBox>
+                    
+                    <!-- Pending Table - MODERN CARD -->
+                    <VBox styleClass="table-card" spacing="8" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <TableView fx:id="pendingTable" prefHeight="500">
+                            <columns>
+                                <TableColumn fx:id="colStudent" text="Student" prefWidth="150" minWidth="120"/>
+                                <TableColumn fx:id="colTitle" text="Certificate Title" prefWidth="250" minWidth="200"/>
+                                <TableColumn fx:id="colDate" text="Upload Date" prefWidth="160" minWidth="140"/>
+                                <TableColumn fx:id="colCategory" text="Category" prefWidth="120" minWidth="100"/>
+                                <TableColumn fx:id="colActions" text="Actions" prefWidth="220" minWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Students Page -->
+            <ScrollPane fx:id="studentsPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                <VBox spacing="25" styleClass="page-content">
+                    <padding>
+                        <Insets top="30" right="40" bottom="30" left="40"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <!-- MODERN PAGE TITLE -->
+                        <Label text="All Students" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1f2937; -fx-padding: 10 0;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="studentsCountLabel" text="0 students" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
+                    </HBox>
+                    
+                    <Label text="Click on a student to view their achievement graph" styleClass="helper-text"/>
+                    
+                    <!-- Students List -->
+                    <VBox styleClass="table-card" spacing="8">
+                        <ListView fx:id="studentsList" prefHeight="500"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- Statistics Page - FULL EMBEDDED VIEW -->
+            <ScrollPane fx:id="statsPage" fitToWidth="true" styleClass="page-scroll" visible="false" managed="false">
+                <VBox spacing="25" styleClass="page-content">
+                    <padding>
+                        <Insets top="30" right="40" bottom="30" left="40"/>
+                    </padding>
+                    
+                    <!-- MODERN PAGE TITLE -->
+                    <Label text="Statistics and Reports" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1f2937; -fx-padding: 0 0 10 0;"/>
+                    
+                    <!-- Summary Stats Row -->
+                    <HBox spacing="20" alignment="TOP_LEFT">
+                        <VBox styleClass="stat-card stat-card-info" spacing="8" prefWidth="220">
+                            <Label text="TOTAL CERTIFICATES" styleClass="stat-label"/>
+                            <Label fx:id="statsTotalCerts" text="0" styleClass="stat-value"/>
+                            <Label text="All Time" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-success" spacing="8" prefWidth="220">
+                            <Label text="APPROVED" styleClass="stat-label"/>
+                            <Label fx:id="statsApproved" text="0" styleClass="stat-value"/>
+                            <Label text="Certificates" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-warning" spacing="8" prefWidth="220">
+                            <Label text="PENDING" styleClass="stat-label"/>
+                            <Label fx:id="statsPending" text="0" styleClass="stat-value"/>
+                            <Label text="Awaiting Review" styleClass="stat-sublabel"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card stat-card-danger" spacing="8" prefWidth="220">
+                            <Label text="REJECTED" styleClass="stat-label"/>
+                            <Label fx:id="statsRejected" text="0" styleClass="stat-value"/>
+                            <Label text="Certificates" styleClass="stat-sublabel"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Category Breakdown -->
+                    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <Label text="Certificates by Category" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        <TableView fx:id="statsCategoryTable" prefHeight="300">
+                            <columns>
+                                <TableColumn fx:id="statsCategoryCol" text="Category" prefWidth="250"/>
+                                <TableColumn fx:id="statsCategoryCountCol" text="Total" prefWidth="120"/>
+                                <TableColumn fx:id="statsCategoryApprovedCol" text="Approved" prefWidth="120"/>
+                                <TableColumn fx:id="statsCategoryPendingCol" text="Pending" prefWidth="120"/>
+                                <TableColumn fx:id="statsCategoryRejectedCol" text="Rejected" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Student Breakdown -->
+                    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <Label text="Top Students by Certificates" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        <TableView fx:id="statsStudentTable" prefHeight="300">
+                            <columns>
+                                <TableColumn fx:id="statsStudentNameCol" text="Student Name" prefWidth="250"/>
+                                <TableColumn fx:id="statsStudentTotalCol" text="Total" prefWidth="120"/>
+                                <TableColumn fx:id="statsStudentApprovedCol" text="Approved" prefWidth="120"/>
+                                <TableColumn fx:id="statsStudentPendingCol" text="Pending" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Recent Activity Timeline -->
+                    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+                        <Label text="Recent Activity (Last 30 Days)" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                        <TableView fx:id="statsRecentTable" prefHeight="250">
+                            <columns>
+                                <TableColumn fx:id="statsRecentDateCol" text="Date" prefWidth="180"/>
+                                <TableColumn fx:id="statsRecentStudentCol" text="Student" prefWidth="200"/>
+                                <TableColumn fx:id="statsRecentTitleCol" text="Certificate" prefWidth="250"/>
+                                <TableColumn fx:id="statsRecentStatusCol" text="Status" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+
+        </StackPane>
+    </center>
+</BorderPane>

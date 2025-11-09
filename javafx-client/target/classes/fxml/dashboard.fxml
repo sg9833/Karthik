@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.studentclient.controller.DashboardController" styleClass="dashboard-root">
+    <top>
+        <HBox spacing="10" styleClass="top-bar" alignment="CENTER_LEFT">
+            <children>
+                <Label text="Student Certificates" styleClass="top-title" />
+                <Pane HBox.hgrow="ALWAYS" />
+                <HBox spacing="6" alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="notifButton" text="🔔" onAction="#onNotificationsClicked" styleClass="icon-button" />
+                        <Label fx:id="notifBadge" text="0" styleClass="badge-label" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets left="12" right="12" top="8" bottom="8" />
+            </padding>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12" alignment="CENTER">
+            <children>
+                <Label fx:id="welcomeLabel" styleClass="welcome-label" />
+                <Label fx:id="roleLabel" />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
